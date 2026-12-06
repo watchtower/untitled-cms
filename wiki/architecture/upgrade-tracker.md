@@ -2,7 +2,7 @@
 
 > Laravel changelog review checkpoint, plus what is still pending upgrade
 
-Last updated: 2026-11-27
+Last updated: 2026-12-06
 
 ## Source
 
@@ -55,9 +55,14 @@ Branch: `chore/laravel-13.34-upgrade`. Full plan: [docs/laravel-13.34-upgrade-pl
   - Also brought in patch bumps for guzzle 7.17.0, league/commonmark 2.10.10, carbon 3.15.1 and others
 - [x] Gate: `composer audit` clean, 98 tests pass (no PHP or JS source changes, so Pint and the build weren't rerun)
 
-**Known and accepted:** `npm audit --omit=dev` reports 7 highs, all coming through the `shadcn` CLI
-(`fast-glob` → `micromatch` → `braces`, which has no patched version). The CLI only runs when adding components; at runtime the app imports just `shadcn/tailwind.css`.
-Re-check when `braces` is patched.
+**npm security update (2026-12-06, branch `fix/npm-security`)**
+- [x] Dependabot showed 44 npm alerts (2 critical); `npm audit` showed 24 (4 critical, 10 high). Ran `npm update` + `npm audit fix` within existing ranges; `package.json` ranges unchanged.
+  - `shadcn` 4.21.1 → 4.24.1 no longer pulls in `@modelcontextprotocol/sdk`, `express`, `hono` or `@hono/node-server`, so the `proxy-addr`, `body-parser`, `qs` and hono alerts are gone with them
+  - `vite` 8.4.1, `zod` 4.6.7 (in the browser bundle), `axios` 1.22.0 (`follow-redirects` 1.16.3), `concurrently` 10.1.0 (`shell-quote` 1.12.0), `undici` 7.30.5, `systeminformation` 5.33.32, `source-map-js` 1.3.0
+  - Also in-range minors: `@inertiajs/react` 3.11, `radix-ui` 1.8, `lucide-react` 1.88, `recharts` 3.11, React 19.3.1, Tailwind 4.3.5
+- [x] `@tailwindcss/typography` 0.5.20 (the newest version) pins `postcss-selector-parser` to exactly 6.0.10 (GHSA-rj75-hqrm-r3gf). npm's suggested fix downgrades typography to 0.5.4, so a scoped `overrides` entry is used instead: `"@tailwindcss/typography": { "postcss-selector-parser": "^6.1.6" }`. The built CSS was byte-identical before and after. **Remove the override** once typography ships with `>=6.1.5`.
+- [x] Gate: `npm audit` 0 vulnerabilities, `npm run build` (tsc + vite) OK, 98 PHP tests pass
+- The earlier `braces` known issue (via the `shadcn` CLI) is resolved; `npm audit` is fully clean.
 
 **Phase 2: `laravel/ai` 0.11.2 → 1.0.1 (done 2026-10-03)**
 - [x] Bedrock blocked in `AiService::configureActiveAi()` with a test. `aws/aws-sdk-php`, `aws-crt-php`, `jmespath` and `symfony/filesystem` were removed.

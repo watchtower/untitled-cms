@@ -4,6 +4,10 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-12-06] update | npm security update
+- Cleared all `npm audit` advisories (24 → 0) with `npm update` + `npm audit fix`, plus a scoped `overrides` entry for `@tailwindcss/typography` → `postcss-selector-parser ^6.1.6` (built CSS unchanged). `shadcn` 4.24 dropped the MCP SDK/Express/Hono deps. Replaced the old `braces` "known and accepted" note.
+- Updated [architecture/upgrade-tracker](architecture/upgrade-tracker.md).
+
 ## [2026-12-06] release | 0.6.1
 - Security patch release: version bumped to 0.6.1 in `package.json`, CHANGELOG `[Unreleased]` cut as `[0.6.1] — 2026-12-06` with compare links, README version line updated.
 - Contents: the 2026-11-27 dependency security update (Laravel 13.44.1, Symfony 8.1.12, phpseclib 4.0.4, PHPUnit 13.4.8).

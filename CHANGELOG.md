@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Security
+- **Frontend dependencies**: in-range npm updates clear all `npm audit` advisories (previously 4 critical, 10 high), including `vite` 8.4.1, `zod` 4.6.7, `axios` 1.22.0, `concurrently` 10.1.0 and `shadcn` 4.24.1, which no longer bundles the MCP SDK and Express stack. `@tailwindcss/typography`'s pinned `postcss-selector-parser` is overridden to `^6.1.6`.
+
+### Changed
+- In-range npm updates: `@inertiajs/react` 3.11, `radix-ui` 1.8, `lucide-react` 1.88, `recharts` 3.11, React 19.3.1, Tailwind CSS 4.3.5.
+
 ---
 
 ## [0.6.1] — 2026-12-06
