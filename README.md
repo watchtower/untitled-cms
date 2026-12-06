@@ -487,7 +487,7 @@ Please report vulnerabilities privately — see [SECURITY.md](SECURITY.md).
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for a full history of releases and changes. Current version: **0.6.1** (highlights in [What's New in 0.6.0](#whats-new-in-060)).
+See [CHANGELOG.md](CHANGELOG.md) for a full history of releases and changes. Current version: **0.6.2** (highlights in [What's New in 0.6.0](#whats-new-in-060)).
 
 ---
 

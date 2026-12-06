@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+---
+
+## [0.6.2] — 2026-12-06
+
+Security patch release for frontend (npm) dependencies. No migrations or config changes.
+
 ### Security
 - **Frontend dependencies**: in-range npm updates clear all `npm audit` advisories (previously 4 critical, 10 high), including `vite` 8.4.1, `zod` 4.6.7, `axios` 1.22.0, `concurrently` 10.1.0 and `shadcn` 4.24.1, which no longer bundles the MCP SDK and Express stack. `@tailwindcss/typography`'s pinned `postcss-selector-parser` is overridden to `^6.1.6`.
 
@@ -174,7 +180,8 @@ Initial public release.
 - **Dark mode** — System-preference aware, toggle in admin UI
 - **34 permissions** — Organised by resource group across all modules
 
-[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.1...HEAD
+[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.2...HEAD
+[0.6.2]: https://github.com/watchtower/untitled-cms/compare/0.6.1...0.6.2
 [0.6.1]: https://github.com/watchtower/untitled-cms/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/watchtower/untitled-cms/compare/0.5.1...0.6.0
 [0.5.1]: https://github.com/watchtower/untitled-cms/compare/0.5.0...0.5.1
