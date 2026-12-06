@@ -2,7 +2,7 @@
 
 > Laravel changelog review checkpoint, plus what is still pending upgrade
 
-Last updated: 2026-10-03
+Last updated: 2026-11-27
 
 ## Source
 
@@ -20,7 +20,7 @@ Last updated: 2026-10-03
 | Feed `<updated>` at review | `2026-09-30T23:59:59+00:00` |
 | Newest entry seen | `item-2026-09-30-laravel-framework-13x-semantic-and-hybrid-search-for-typesense` |
 | Digests covered | everything up to and including **2026-09** |
-| Installed framework | v13.34.0 (Phase 1, 2026-10-03) |
+| Installed framework | v13.44.1 (security patch, 2026-11-27) |
 | Previous review | 2026-09-13, see `docs/dependency-upgrade-plan.md` |
 
 List entries newer than the checkpoint:
@@ -45,6 +45,15 @@ Branch: `chore/laravel-13.34-upgrade`. Full plan: [docs/laravel-13.34-upgrade-pl
 - [x] phpunit 13.4.0, resend-laravel 1.6.0, sail 1.68.0, intervention/image 4.3.3, htmlpurifier 4.19.1
 - [x] league/commonmark 2.10.1 → 2.10.3 (two advisories: DisallowedRawHtml bypass, GFM table DoS)
 - [x] Gate green: 97 tests, Pint, tsc, build, `composer audit` clean
+
+**Security patch (done 2026-11-27)**
+- [x] Checked CVE-2026-114508 (GHSA-5wcm-3v2w-8362, relationship inclusion that can wipe a related table; fixed in 13.27.0). Not affected: we were already on 13.34.0.
+- [x] `composer audit` still flagged other advisories, so ran `composer update laravel/framework "symfony/*" phpseclib/phpseclib phpunit/phpunit -W`:
+  - laravel/framework 13.34.0 → 13.44.1 (CVE-2026-128083, Concurrency task output injection, fixed in 13.40.0)
+  - symfony/* 8.1.7–8.1.8 → 8.1.12 (routing host-placeholder access-control bypass, `private_ranges` trusted-proxy spoofing, http-kernel forwarded-header URLs, mailer STARTTLS, mime header injection, yaml parse DoS)
+  - phpseclib 4.0.1 → 4.0.4 (PBKDF iteration DoS), phpunit 13.4.0 → 13.4.8 (CVE-2026-119193, dev-only)
+  - Also brought in patch bumps for guzzle 7.17.0, league/commonmark 2.10.10, carbon 3.15.1 and others
+- [x] Gate: `composer audit` clean, 98 tests pass (no PHP or JS source changes, so Pint and the build weren't rerun)
 
 **Known and accepted:** `npm audit --omit=dev` reports 7 highs, all coming through the `shadcn` CLI
 (`fast-glob` → `micromatch` → `braces`, which has no patched version). The CLI only runs when adding components; at runtime the app imports just `shadcn/tailwind.css`.

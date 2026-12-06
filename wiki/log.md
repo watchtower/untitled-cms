@@ -4,6 +4,11 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-11-27] update | Security patch: Laravel 13.44.1, Symfony 8.1.12
+- Checked CVE-2026-114508 (Laravel relationship inclusion data destruction, fixed in 13.27.0). Not affected: we were on 13.34.0.
+- `composer audit` found other advisories (laravel CVE-2026-128083, several Symfony CVEs, phpseclib DoS, phpunit temp-dir). Updated laravel/framework to 13.44.1, symfony/* to 8.1.12, phpseclib to 4.0.4 and phpunit to 13.4.8. Audit clean, 98 tests pass.
+- Updated [architecture/upgrade-tracker](architecture/upgrade-tracker.md).
+
 ## [2026-10-03] release | 0.6.0
 - Version bumped to 0.6.0 in `package.json`; the admin sidebar now reads it via Vite `define` (`__APP_VERSION__`, typed in `types/global.d.ts`) instead of a hardcoded `v0.2.0`.
 - CHANGELOG `[Unreleased]` cut as `[0.6.0] — 2026-10-03`, with today's changes added (Laravel 13.34, `laravel/ai` 1.0, Bedrock removed, editor loop fix, Gemini seed, commonmark security). Compare links updated.
