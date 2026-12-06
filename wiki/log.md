@@ -4,6 +4,10 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-12-06] release | 0.6.1
+- Security patch release: version bumped to 0.6.1 in `package.json`, CHANGELOG `[Unreleased]` cut as `[0.6.1] — 2026-12-06` with compare links, README version line updated.
+- Contents: the 2026-11-27 dependency security update (Laravel 13.44.1, Symfony 8.1.12, phpseclib 4.0.4, PHPUnit 13.4.8).
+
 ## [2026-11-27] update | Security patch: Laravel 13.44.1, Symfony 8.1.12
 - Checked CVE-2026-114508 (Laravel relationship inclusion data destruction, fixed in 13.27.0). Not affected: we were on 13.34.0.
 - `composer audit` found other advisories (laravel CVE-2026-128083, several Symfony CVEs, phpseclib DoS, phpunit temp-dir). Updated laravel/framework to 13.44.1, symfony/* to 8.1.12, phpseclib to 4.0.4 and phpunit to 13.4.8. Audit clean, 98 tests pass.

@@ -11,6 +11,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [0.6.1] — 2026-12-06
+
+Security patch release. Only dependency versions changed; no migrations or config changes.
+
+### Security
+- **Backend dependencies**: Laravel 13.44.1 (CVE-2026-128083), Symfony components 8.1.12 (routing, http-foundation, http-kernel, mailer, mime and yaml advisories), `phpseclib/phpseclib` 4.0.4 and PHPUnit 13.4.8. `composer audit` is clean. We were already past the fix for CVE-2026-114508 (Laravel 13.27.0).
+
+---
+
 ## [0.6.0] — 2026-10-03
 
 Dependency and AI SDK upgrade. **Requires Node.js 22.12+.** The Bedrock AI provider is no longer supported.
@@ -159,7 +168,8 @@ Initial public release.
 - **Dark mode** — System-preference aware, toggle in admin UI
 - **34 permissions** — Organised by resource group across all modules
 
-[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.0...HEAD
+[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.1...HEAD
+[0.6.1]: https://github.com/watchtower/untitled-cms/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/watchtower/untitled-cms/compare/0.5.1...0.6.0
 [0.5.1]: https://github.com/watchtower/untitled-cms/compare/0.5.0...0.5.1
 [0.5.0]: https://github.com/watchtower/untitled-cms/compare/0.4.0...0.5.0
