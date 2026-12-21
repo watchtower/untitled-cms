@@ -4,6 +4,10 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-12-21] update | Laravel 13.48
+- laravel/framework 13.44.1 → 13.48.0 with its dependencies (Symfony 8.2, Carbon 3.16). `composer audit` 59 → 20 advisories; all framework, Symfony and Carbon ones cleared. Remaining packages listed in the tracker.
+- Updated [architecture/upgrade-tracker](architecture/upgrade-tracker.md) and CHANGELOG `[Unreleased]`.
+
 ## [2026-12-06] release | 0.6.2
 - Security patch release: version bumped to 0.6.2 in `package.json`, CHANGELOG `[Unreleased]` cut as `[0.6.2] — 2026-12-06` with compare links, README version line updated.
 - Contents: the npm security update (`npm audit` 24 → 0).

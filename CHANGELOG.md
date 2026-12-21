@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Security
+- **Backend dependencies**: Laravel 13.48.0 (from 13.44.1) clears all ten `laravel/framework` advisories in `composer audit`, including X-Forwarded-Prefix URL injection from trusted proxies, an open redirect bypass in `enforceSameOrigin()`, operator injection in two-argument `whereRelation()`/`wherePivot()`/`whereNot()`, IP spoofing and `distinct` rule bypass and DoS. Symfony components 8.2.2 (http-foundation, http-kernel, routing, mailer, mime and error-handler advisories) and Carbon 3.16.0 come with it. Advisories remain in `guzzlehttp/guzzle`, `laravel/ai`, `league/html-to-markdown`, `mongodb/laravel-mongodb` and `phpseclib/phpseclib` (plus `laravel/pint`, dev only); they are not part of this update.
+
+### Changed
+- In-range Composer updates pulled in by the framework: Symfony 8.1 → 8.2, Monolog 3.14, `league/commonmark` 2.10.15, `guzzlehttp/psr7` 2.13.8, `laravel/prompts` 0.3.29. `symfony/polyfill-uuid` is no longer installed; `symfony/polyfill-deepclone` is new. `composer.json` is unchanged (`laravel/framework` stays `^13.0`).
+
 ---
 
 ## [0.6.2] — 2026-12-06

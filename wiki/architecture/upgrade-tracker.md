@@ -2,7 +2,7 @@
 
 > Laravel changelog review checkpoint, plus what is still pending upgrade
 
-Last updated: 2026-12-06
+Last updated: 2026-12-21
 
 ## Source
 
@@ -20,7 +20,7 @@ Last updated: 2026-12-06
 | Feed `<updated>` at review | `2026-09-30T23:59:59+00:00` |
 | Newest entry seen | `item-2026-09-30-laravel-framework-13x-semantic-and-hybrid-search-for-typesense` |
 | Digests covered | everything up to and including **2026-09** |
-| Installed framework | v13.44.1 (security patch, 2026-11-27) |
+| Installed framework | v13.48.0 (2026-12-21) |
 | Previous review | 2026-09-13, see `docs/dependency-upgrade-plan.md` |
 
 List entries newer than the checkpoint:
@@ -54,6 +54,13 @@ Branch: `chore/laravel-13.34-upgrade`. Full plan: [docs/laravel-13.34-upgrade-pl
   - phpseclib 4.0.1 → 4.0.4 (PBKDF iteration DoS), phpunit 13.4.0 → 13.4.8 (CVE-2026-119193, dev-only)
   - Also brought in patch bumps for guzzle 7.17.0, league/commonmark 2.10.10, carbon 3.15.1 and others
 - [x] Gate: `composer audit` clean, 98 tests pass (no PHP or JS source changes, so Pint and the build weren't rerun)
+
+**Laravel 13.48 (2026-12-21, branch `chore/laravel-13.48`)**
+- [x] `composer update laravel/framework --with-dependencies`: laravel/framework 13.44.1 → 13.48.0, symfony/* 8.1.x → 8.2.x (8.2.2 for http-foundation, http-kernel, routing, mailer, mime, console), carbon 3.16.0, monolog 3.14.0, commonmark 2.10.15. `symfony/polyfill-uuid` removed, `symfony/polyfill-deepclone` added. `composer.json` unchanged.
+- [x] `composer audit`: 59 advisories in 14 packages → 20 in 6. Fixed: all 10 laravel/framework advisories (fixed in 13.45/13.46), Symfony http-foundation/http-kernel/routing/mailer/mime/error-handler, Carbon.
+- [ ] Still flagged, not in this update: guzzle 7.19.1, laravel/ai (≤1.2.3), league/html-to-markdown (≤5.2.2), mongodb/laravel-mongodb 5.12.2, phpseclib (≤4.0.4), laravel/pint (dev). The CI `security` job (`composer audit --no-dev`) keeps failing until these move too.
+- Release notes 13.45–13.48 checked: no app code uses `trustProxies()`, `trustHosts()`, `whereRelation()`/`wherePivot()`, the `dimensions` or `distinct` rules. Behaviour changes to know: the wildcard TrustProxies change was reverted in 13.45 and a HEAD-only 405 now returns 404 (13.48).
+- [ ] Gate: CI on the PR (PHPUnit with MongoDB, Pint, frontend build). Not run locally.
 
 **npm security update (2026-12-06, branch `fix/npm-security`)**
 - [x] Dependabot showed 44 npm alerts (2 critical); `npm audit` showed 24 (4 critical, 10 high). Ran `npm update` + `npm audit fix` within existing ranges; `package.json` ranges unchanged.
