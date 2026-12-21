@@ -4,6 +4,11 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-12-21] release | 0.6.3
+- Security patch release: version bumped to 0.6.3 in `package.json`, CHANGELOG `[Unreleased]` cut as `[0.6.3] — 2026-12-21` with compare links, README version line updated.
+- Contents: the Laravel 13.48 backend security update (laravel/framework 13.48.0, Symfony 8.2, laravel-mongodb 5.13.1, phpseclib 4.0.5, html-to-markdown 5.2.6, guzzle 7.19.1, laravel/ai 1.6.0). `composer audit --no-dev` clean.
+- Fixed `package-lock.json`: the 0.6.2 bump had also changed `node_modules/source-map`'s version to 0.6.2; restored to 0.6.1 (its resolved tarball).
+
 ## [2026-12-21] update | Laravel 13.48
 - laravel/framework 13.44.1 → 13.48.0 with its dependencies (Symfony 8.2, Carbon 3.16). `composer audit` 59 → 20 advisories; all framework, Symfony and Carbon ones cleared. Remaining packages listed in the tracker.
 - Then updated the other five flagged packages: laravel-mongodb 5.13.1, phpseclib 4.0.5, html-to-markdown 5.2.6, guzzle 7.19.1, laravel/ai 1.6.0. `composer audit --no-dev` clean.

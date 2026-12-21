@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+---
+
+## [0.6.3] — 2026-12-21
+
+Security patch release for backend (Composer) dependencies. No migrations or config changes.
+
 ### Security
 - **Backend dependencies**: Laravel 13.48.0 (from 13.44.1) clears all ten `laravel/framework` advisories in `composer audit`, including X-Forwarded-Prefix URL injection from trusted proxies, an open redirect bypass in `enforceSameOrigin()`, operator injection in two-argument `whereRelation()`/`wherePivot()`/`whereNot()`, IP spoofing and `distinct` rule bypass and DoS. Symfony components 8.2.2 (http-foundation, http-kernel, routing, mailer, mime and error-handler advisories) and Carbon 3.16.0 come with it.
 - **More backend dependencies**: `mongodb/laravel-mongodb` 5.13.1 (from 5.11.0; mass-assignment guard bypass, query expression injection in `incrementEach()`, authorization gaps in `whereDoesntHave` morph maps, `beforeQuery` callbacks and embedded relation writes), `phpseclib/phpseclib` 4.0.5 (SFTP local file name run as PHP, AES-GCM DoS, ReDoS), `league/html-to-markdown` 5.2.6 (quadratic-time DoS, link and code content breaking out), `guzzlehttp/guzzle` 7.19.1 (proxy header and credential leaks) and `laravel/ai` 1.6.0 (from 1.0.1; unbounded remote attachment downloads). `composer audit --no-dev` is clean.
@@ -189,7 +195,8 @@ Initial public release.
 - **Dark mode** — System-preference aware, toggle in admin UI
 - **34 permissions** — Organised by resource group across all modules
 
-[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.2...HEAD
+[Unreleased]: https://github.com/watchtower/untitled-cms/compare/0.6.3...HEAD
+[0.6.3]: https://github.com/watchtower/untitled-cms/compare/0.6.2...0.6.3
 [0.6.2]: https://github.com/watchtower/untitled-cms/compare/0.6.1...0.6.2
 [0.6.1]: https://github.com/watchtower/untitled-cms/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/watchtower/untitled-cms/compare/0.5.1...0.6.0
