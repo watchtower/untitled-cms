@@ -58,9 +58,11 @@ Branch: `chore/laravel-13.34-upgrade`. Full plan: [docs/laravel-13.34-upgrade-pl
 **Laravel 13.48 (2026-12-21, branch `chore/laravel-13.48`)**
 - [x] `composer update laravel/framework --with-dependencies`: laravel/framework 13.44.1 → 13.48.0, symfony/* 8.1.x → 8.2.x (8.2.2 for http-foundation, http-kernel, routing, mailer, mime, console), carbon 3.16.0, monolog 3.14.0, commonmark 2.10.15. `symfony/polyfill-uuid` removed, `symfony/polyfill-deepclone` added. `composer.json` unchanged.
 - [x] `composer audit`: 59 advisories in 14 packages → 20 in 6. Fixed: all 10 laravel/framework advisories (fixed in 13.45/13.46), Symfony http-foundation/http-kernel/routing/mailer/mime/error-handler, Carbon.
-- [ ] Still flagged, not in this update: guzzle 7.19.1, laravel/ai (≤1.2.3), league/html-to-markdown (≤5.2.2), mongodb/laravel-mongodb 5.12.2, phpseclib (≤4.0.4), laravel/pint (dev). The CI `security` job (`composer audit --no-dev`) keeps failing until these move too.
+- [x] Then, on Navin's request, the five packages still flagged: mongodb/laravel-mongodb 5.11.0 → 5.13.1, phpseclib 4.0.4 → 4.0.5, league/html-to-markdown 5.1.2 → 5.2.6, guzzle 7.17.0 → 7.19.1, laravel/ai 1.0.1 → 1.6.0 (plain `composer update <pkgs>`, no `-W`, so `mongodb/mongodb` stays 2.4.2 and `ext-mongodb` ^2.4 still holds; 2.6.0 would need ext 2.5). `composer audit --no-dev` clean; only laravel/pint (dev) still flagged.
+- laravel/ai 1.0 → 1.6: UPGRADE.md changes (classification `$attachments`, OpenAI `InsufficientCreditsException`) don't touch our code, which only uses `AnonymousAgent` and `Base64Image` with the hub's model. 1.4.3 updated the providers' default text models, which only applies when a hub has no `default_model`.
+- laravel-mongodb 5.13 adds a fix for `whereNot()` with an operator after Laravel 13.46 (we use `whereNot('mime_type', 'like', ...)` in `VaultController`). html-to-markdown 5.2 changes some Markdown output (keeps non-breaking spaces, escaping fixes).
 - Release notes 13.45–13.48 checked: no app code uses `trustProxies()`, `trustHosts()`, `whereRelation()`/`wherePivot()`, the `dimensions` or `distinct` rules. Behaviour changes to know: the wildcard TrustProxies change was reverted in 13.45 and a HEAD-only 405 now returns 404 (13.48).
-- [ ] Gate: CI on the PR (PHPUnit with MongoDB, Pint, frontend build). Not run locally.
+- [ ] Gate: CI on PR 30 (PHPUnit with MongoDB, Pint, frontend build, `composer audit --no-dev`). Not run locally.
 
 **npm security update (2026-12-06, branch `fix/npm-security`)**
 - [x] Dependabot showed 44 npm alerts (2 critical); `npm audit` showed 24 (4 critical, 10 high). Ran `npm update` + `npm audit fix` within existing ranges; `package.json` ranges unchanged.
