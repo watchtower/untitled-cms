@@ -40,6 +40,17 @@ class PagePolicy
     }
 
     /**
+     * Determine whether the user can publish or unpublish pages.
+     *
+     * Checked whenever a page goes live or is taken down, by hand or through the AI
+     * assistant. Pass a page to check that page, or Page::class for a new page.
+     */
+    public function publish(User $user, ?Page $page = null): bool
+    {
+        return $user->hasPermission('pages.publish') || $user->hasRole('admin');
+    }
+
+    /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, Page $page): bool

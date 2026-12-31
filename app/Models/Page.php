@@ -43,6 +43,19 @@ class Page extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    /**
+     * Whether setting the given status would publish or unpublish this page.
+     * A missing status, or one that keeps the page live (or not live), returns false.
+     */
+    public function wouldChangePublishState(mixed $status): bool
+    {
+        if (! is_string($status) || $status === '') {
+            return false;
+        }
+
+        return ($status === 'published') !== ($this->status === 'published');
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published');

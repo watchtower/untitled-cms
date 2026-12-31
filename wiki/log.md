@@ -4,6 +4,13 @@ Append-only record of wiki operations. Format: `## [YYYY-MM-DD] <op> | <title>`
 
 ---
 
+## [2026-12-31] update | Publish and AI undo permissions (Agent Mode M0)
+- `pages.publish` now enforced: `PagePolicy::publish`, checked on manual create/update and on the AI `update_page_status` action when a page goes live or is taken down. AI publishing sets `published_at`.
+- AI undo authorized per record (`update`, `delete` for undoing a create, plus `publish`); Activity Log Undo now posts to the `admin.ai.actions.revert` route.
+- AI actions no longer resolve or restore trashed records; `update_page`/`update_banner` ignore non-content fields.
+- Added an OpenRouter tool-call and approval test (faked HTTP) for laravel/ai 1.6.0.
+- Updated [modules/permissions](modules/permissions.md), [modules/services](modules/services.md), [architecture/testing](architecture/testing.md).
+
 ## [2026-12-21] release | 0.6.3
 - Security patch release: version bumped to 0.6.3 in `package.json`, CHANGELOG `[Unreleased]` cut as `[0.6.3] — 2026-12-21` with compare links, README version line updated.
 - Contents: the Laravel 13.48 backend security update (laravel/framework 13.48.0, Symfony 8.2, laravel-mongodb 5.13.1, phpseclib 4.0.5, html-to-markdown 5.2.6, guzzle 7.19.1, laravel/ai 1.6.0). `composer audit --no-dev` clean.

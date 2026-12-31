@@ -50,7 +50,7 @@ export default function Index({ logs }: Props) {
 
         setReverting(logId);
         try {
-            const { data } = await axios.post(`/ai/actions/revert/${logId}`);
+            const { data } = await axios.post(route('admin.ai.actions.revert', logId));
             const actionType = data.result?.action_type;
             if (actionType === 'deleted') {
                 toast.success('AI-created record removed (soft-deleted).');

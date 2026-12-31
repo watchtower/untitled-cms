@@ -21,7 +21,10 @@ in `.env`). Text paths use `laravel/ai`; vision/image paths call provider HTTP A
 ### AiActionService
 Whitelisted CMS mutations proposed by AI chat (create/update pages and banners).
 Resolves IDs server-side, executes after confirmation, and supports revert via
-`ActivityLog` before-state snapshots.
+`ActivityLog` before-state snapshots. `update_page` and `update_banner` only change
+content fields; status changes go through `update_page_status` / `update_banner_status`.
+Publishing sets `published_at`. Trashed records are refused, never restored. Revert
+authorization lives in `revertAbilities()` (see [permissions](permissions.md)).
 
 ### AiContextService
 Aggregates context for AI requests — collects relevant DB data (pages, settings,

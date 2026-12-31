@@ -2,7 +2,7 @@
 
 > Role-based access control with policy classes and per-user caching.
 
-Last updated: 2026-09-13
+Last updated: 2026-12-31
 
 ## Format
 
@@ -51,6 +51,32 @@ covers the same check. Folder-scoped Vault rules stay on `VaultFolderPolicy` / `
 Batch file endpoints require `viewAny` (`media.view`), then check each file individually.
 `emptyTrash` purges only files the actor may `forceDelete`. Any endpoint that accepts
 `folder_id` (upload, save-ai-image, move) must authorize against the target folder.
+
+## Page publishing
+
+`pages.publish` is checked through `PagePolicy::publish(?Page)` whenever a page goes live
+or is taken down. Admins (role slug `admin`) pass as with every other page ability.
+
+| Path | Rule |
+|------|------|
+| `StorePageRequest` | `create`, plus `publish` when `status` is `published` |
+| `UpdatePageRequest` | `update`, plus `publish` when the new status changes whether the page is live (`Page::wouldChangePublishState`) |
+| `AiActionController::execute` (`update_page_status`) | `update`, plus `publish` on the same terms |
+| `AiActionController::revert` | see below |
+
+Editing a live page without changing its status needs only `pages.edit`. The Pages
+create and edit screens get a `canPublish` prop and hide or disable the publish control.
+
+## AI action revert
+
+Undo on the Activity Log is authorized against the record it changed
+(`AiActionService::revertAbilities`):
+
+- undoing an AI create deletes the record → `delete` on that page or banner
+- undoing an AI update → `update` on that page or banner
+- if the snapshot puts a page back to or from published → also `publish`
+
+The AI never edits or restores a trashed record; restoring stays an admin action.
 
 ## Caching
 

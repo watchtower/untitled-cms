@@ -30,7 +30,7 @@ import { toast } from 'sonner';
 import { X, Loader2 } from 'lucide-react';
 import { Badge } from '@/Components/ui/badge';
 
-export default function Create({ auth }: any) {
+export default function Create({ auth, canPublish }: any) {
     const { data, setData, post, processing, errors, isDirty } = useForm({
         title: '',
         slug: '', // Add slug field
@@ -104,7 +104,7 @@ export default function Create({ auth }: any) {
                                                 </SelectTrigger>
                                                 <SelectContent>
                                                     <SelectItem value="draft">Draft</SelectItem>
-                                                    <SelectItem value="published">Published</SelectItem>
+                                                    {canPublish && <SelectItem value="published">Published</SelectItem>}
                                                 </SelectContent>
                                             </Select>
                                             {errors.status && <p className="text-sm text-destructive">{errors.status}</p>}

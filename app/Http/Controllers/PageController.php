@@ -35,7 +35,9 @@ class PageController extends Controller
     {
         $this->authorize('create', Page::class);
 
-        return Inertia::render('Pages/Create');
+        return Inertia::render('Pages/Create', [
+            'canPublish' => auth()->user()->can('publish', Page::class),
+        ]);
     }
 
     /**
@@ -120,6 +122,7 @@ class PageController extends Controller
         return Inertia::render('Pages/Edit', [
             'page' => $page,
             'redirects' => $redirects,
+            'canPublish' => auth()->user()->can('publish', $page),
         ]);
     }
 
