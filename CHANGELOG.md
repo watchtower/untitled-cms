@@ -9,6 +9,19 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Security
+- **Publish permission enforced**: `pages.publish` was listed in Roles but never checked, so anyone with `pages.edit` could publish or unpublish. Publishing or unpublishing a page, creating a page as Published, and doing either through the AI assistant now need `pages.publish` (admins always pass). Editing a live page without changing its status still needs only `pages.edit`. The Pages screens hide or disable the publish switch for roles without it.
+- **AI undo authorization**: Undo on the Activity Log checked `update` on the Page class for every record, which failed with a server error. It now checks the record it reverts: edit rights on that page or banner, delete rights to undo an AI create, and `pages.publish` when the undo publishes or unpublishes a page.
+- **AI actions and the trash**: the AI assistant no longer finds or quietly restores trashed pages and banners; it asks for them to be restored first. `update_page` and `update_banner` actions now change only content fields, so a crafted action can't change status or other fields.
+
+### Fixed
+- AI publishing now sets the page's `published_at`, like publishing by hand, and undoing it clears it again.
+- The Activity Log Undo button posted to a URL without the `/admin` prefix, so it never reached the server.
+- AI page status actions reject statuses other than `draft` and `published`.
+
+### Changed
+- New tests for the publish permission and AI undo, plus a check that laravel/ai 1.6.0's OpenRouter driver sends tools, pauses for approval and runs an approved tool once (OpenRouter replies are faked). Groundwork for Agent Mode.
+
 ---
 
 ## [0.6.3] — 2026-12-21

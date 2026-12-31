@@ -44,6 +44,9 @@ Tests in `tests/Feature/` cover:
 - Menus (real `Edit.tsx` payload shape, dangerous URL schemes) and Banners controllers
 - AI chat (mocked `AiService`)
 - Public pages as HTML/Markdown and draft preview permissions
+- Page publishing permission, by hand and through AI actions (`PublishPermissionTest`)
+- AI action undo authorization and trashed records (`AiActionRevertTest`)
+- laravel/ai OpenRouter tool calls with approval, HTTP faked (`OpenRouterToolApprovalTest`, fixture in `tests/Fixtures/Ai/`)
 
 `tests/Unit/` covers `AiHttpClient`.
 

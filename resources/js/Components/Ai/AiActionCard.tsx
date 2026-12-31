@@ -6,7 +6,6 @@ interface ActionProposal {
     action: string;
     description: string;
     resolved_title?: string;
-    needs_restore?: boolean;
     params: Record<string, any>;
 }
 
@@ -46,13 +45,6 @@ export default function AiActionCard({ proposal, onConfirm, onCancel, isExecutin
                 <p className="text-xs text-muted-foreground">
                     Record: <span className="font-medium text-foreground">"{proposal.resolved_title}"</span>
                 </p>
-            )}
-
-            {proposal.needs_restore && (
-                <div className="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 p-2 rounded text-xs flex items-start gap-1.5 border border-amber-200 dark:border-amber-800/50">
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                    <p>This record was previously deleted (Undo/Trash). It will be <strong>restored</strong> before applying these changes.</p>
-                </div>
             )}
 
             {/* Params preview */}

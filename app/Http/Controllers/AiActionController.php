@@ -110,6 +110,14 @@ PROMPT;
             }
             $model = $modelClass::withTrashed()->findOrFail($resolvedId);
             Gate::authorize('update', $model);
+
+            // Publishing or unpublishing a page through the assistant needs pages.publish,
+            // the same as doing it by hand.
+            if ($action === 'update_page_status'
+                && $model instanceof Page
+                && $model->wouldChangePublishState($request->input('proposal.params.status'))) {
+                Gate::authorize('publish', $model);
+            }
         } else {
             Gate::authorize('create', $modelClass);
         }
@@ -128,11 +136,21 @@ PROMPT;
      */
     public function revert(Request $request, string $logId)
     {
-        // Only users who can manage content (editors/admins) may revert AI actions (A01)
-        Gate::authorize('update', Page::class);
+        try {
+            [$log, $model] = $this->actionService->findRevertable($logId);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 422);
+        }
+
+        // Authorize against the record being reverted (A01): undoing an AI edit needs
+        // edit rights on that page or banner, undoing an AI create deletes the record,
+        // and putting a page back to or from published also needs pages.publish.
+        foreach ($this->actionService->revertAbilities($log, $model) as $ability) {
+            Gate::authorize($ability, $model);
+        }
 
         try {
-            $result = $this->actionService->revert($logId);
+            $result = $this->actionService->revertRecord($log, $model);
 
             return response()->json(['ok' => true, 'result' => $result]);
         } catch (\Exception $e) {

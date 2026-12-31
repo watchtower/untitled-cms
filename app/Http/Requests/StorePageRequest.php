@@ -10,7 +10,13 @@ class StorePageRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', Page::class);
+        if (! $this->user()->can('create', Page::class)) {
+            return false;
+        }
+
+        // Creating a page that is live straight away is publishing it.
+        return $this->input('status') !== 'published'
+            || $this->user()->can('publish', Page::class);
     }
 
     public function rules(): array

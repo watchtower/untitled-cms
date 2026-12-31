@@ -12,7 +12,14 @@ class UpdatePageRequest extends FormRequest
     {
         $page = $this->route('page');
 
-        return $page && $this->user()->can('update', $page);
+        if (! $page || ! $this->user()->can('update', $page)) {
+            return false;
+        }
+
+        // Editing a live page keeps needing only pages.edit; changing whether it is
+        // live (publishing or unpublishing) also needs pages.publish.
+        return ! $page->wouldChangePublishState($this->input('status'))
+            || $this->user()->can('publish', $page);
     }
 
     public function rules(): array

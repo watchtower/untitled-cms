@@ -170,9 +170,10 @@ interface PageEditProps {
     auth: any;
     page: PageModel;
     redirects: RedirectModel[];
+    canPublish: boolean;
 }
 
-export default function Edit({ auth, page, redirects }: PageEditProps) {
+export default function Edit({ auth, page, redirects, canPublish }: PageEditProps) {
     const [isExpanded, setIsExpanded] = useState(() => {
         const saved = localStorage.getItem('page_edit_expand_sidebar');
         return saved ? JSON.parse(saved) : false;
@@ -274,7 +275,7 @@ export default function Edit({ auth, page, redirects }: PageEditProps) {
             // Cmd+Shift+P or Ctrl+Shift+P to publish
             if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === 'p') {
                 e.preventDefault();
-                if (data.status !== 'published') {
+                if (canPublish && data.status !== 'published') {
                     setData('status', 'published');
                 }
             }
@@ -282,7 +283,7 @@ export default function Edit({ auth, page, redirects }: PageEditProps) {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [processing, isDirty, data.status]);
+    }, [processing, isDirty, data.status, canPublish]);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -396,6 +397,7 @@ export default function Edit({ auth, page, redirects }: PageEditProps) {
                                             <Switch
                                                 id="status"
                                                 checked={data.status === 'published'}
+                                                disabled={!canPublish}
                                                 onCheckedChange={(checked) => {
                                                     const newStatus = checked ? 'published' : 'draft';
                                                     setData('status', newStatus);
@@ -411,6 +413,11 @@ export default function Edit({ auth, page, redirects }: PageEditProps) {
                                                 {data.status === 'published' ? 'Published' : 'Draft'}
                                             </Label>
                                         </div>
+                                        {!canPublish && (
+                                            <p className="text-xs text-muted-foreground">
+                                                Your role can't publish or unpublish pages. Ask someone with the publish permission.
+                                            </p>
+                                        )}
                                     </CardContent>
                                 </Card>
 
